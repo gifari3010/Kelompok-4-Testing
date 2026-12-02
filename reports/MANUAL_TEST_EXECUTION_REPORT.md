@@ -30,3 +30,8 @@
 
 **Ringkasan:** 13 PASS, 1 FAIL, 1 catatan, 3 kelompok kasus SEBAGIAN (perlu sesi visual + screenshot).
 **Lingkungan:** Server terdeteksi LiteSpeed; waktu respons beranda ±0,9-1,2 detik dan ukuran HTML ±131,8 KB dari lingkungan uji pada 21 Nov 2026.
+
+
+![Fitur Cek Jadwal](01_Fitur_cek_jadwal.png)
+![Daftar Produk](02_Detail_Produk.png)
+![Detail Produk](03_Detail_Produk.png)
