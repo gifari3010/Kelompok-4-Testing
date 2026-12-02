@@ -7,3 +7,6 @@
 | D-03 | Nilai parameter filter yang invalid diam-diam diganti ke default tanpa pemberitahuan ke pengguna | Low | Low | `city=KOTA_TIDAK_ADA_123` -> URL ternormalisasi `city=1` tanpa pesan apa pun | Tampilkan pesan "kota tidak ditemukan, menampilkan area default" agar pengguna tidak bingung |
 
 Defect dicatat mengikuti proses pada ISO/IEC/IEEE 29119: ditemukan saat eksekusi uji, dibuktikan, diberi severity/priority, dan disertai rekomendasi. Perbaikan berada di tangan pemilik aplikasi (pihak ketiga); kelompok hanya melaporkan.
+- ### Bukti Screenshot Defect
+![Defect Parameter Negatif](04_defect_parameter.png)
+![Defect Header dan JS](05_defect_header_js.png)
