@@ -35,3 +35,77 @@
 ![Fitur Cek Jadwal](01_Fitur_cek_jadwal.png)
 ![Daftar Produk](02_Detail_Produk.png)
 ![Detail Produk](03_Detail_Produk.png)
+
+## Bukti Screenshot Verifikasi — 1 Desember 2026
+
+**BB-01/BB-02 Beranda**
+
+![BB-01/BB-02 Beranda](bukti-screenshot/SS_Beranda_Qatiarent.png)
+
+**GB-05 Detail produk (konsistensi harga)**
+
+![GB-05 Detail produk (konsistensi harga)](bukti-screenshot/SS_Detail_Produk_SylvieDress-01.png)
+
+**BB-13 Halaman 404**
+
+![BB-13 Halaman 404](bukti-screenshot/SS_Halaman_404-1.png)
+
+**BB-03 Kota tidak valid**
+
+![BB-03 Kota tidak valid](bukti-screenshot/SS_BB03_Kota_Tidak_Valid.png)
+
+**BB-04 Durasi 1 hari**
+
+![BB-04 Durasi 1 hari](bukti-screenshot/SS_BB04_Durasi_1.png)
+
+**BB-05 Durasi 999**
+
+![BB-05 Durasi 999](bukti-screenshot/SS_BB05_Durasi_999.png)
+
+**BB-12 Pagination halaman 2**
+
+![BB-12 Pagination halaman 2](bukti-screenshot/SS_BB12_Pagination_Hal2.png)
+
+**BB-06 s.d. BB-10 Panel filter**
+
+![BB-06 s.d. BB-10 Panel filter](bukti-screenshot/SS_Filter_UI.png)
+
+**BB-14 HTTP ke HTTPS**
+
+![BB-14 HTTP ke HTTPS](bukti-screenshot/SS_BB14_HTTP_ke_HTTPS.png)
+
+**BB-15 Injeksi script**
+
+![BB-15 Injeksi script](bukti-screenshot/SS_BB15_Injeksi_Script.png)
+
+**BB-16 Parameter 2000 karakter**
+
+![BB-16 Parameter 2000 karakter](bukti-screenshot/SS_BB16_Param_2000_Karakter.png)
+
+**GB-08 robots.txt**
+
+![GB-08 robots.txt](bukti-screenshot/SS_GB08_Robots.png)
+
+**GB-09 sitemap.xml**
+
+![GB-09 sitemap.xml](bukti-screenshot/SS_GB09_Sitemap.png)
+
+**GB-06 Header keamanan (terminal)**
+
+![GB-06 Header keamanan (terminal)](bukti-screenshot/Bukti_GB06_Header_Keamanan.png)
+
+**GB-07 HTML awal (terminal)**
+
+![GB-07 HTML awal (terminal)](bukti-screenshot/Bukti_GB07_HTML_Awal.png)
+
+**GB-10 Redirect (terminal)**
+
+![GB-10 Redirect (terminal)](bukti-screenshot/Bukti_GB10_Redirect.png)
+
+**GB-01 s.d. GB-04 Manipulasi parameter (terminal)**
+
+![GB-01 s.d. GB-04 Manipulasi parameter (terminal)](bukti-screenshot/Bukti_GB01-04_Manipulasi_Parameter.png)
+
+### Catatan Verifikasi Ulang — 1 Desember 2026
+
+Hasil verifikasi live 1 Desember 2026 untuk BB-03 dan BB-05 berbeda dari catatan eksekusi 21 November 2026 di tabel di atas. BB-03: city=KOTA_TIDAK_ADA_123 tidak dinormalisasi ke city=1, halaman menampilkan "No products available at the moment." (0 produk) — terkait Defect D-03. BB-05: duration=999 diterima apa adanya (tanggal kembali 28 Agustus 2029). Tabel di atas TIDAK diubah; keputusan tim mengenai hasil resmi masih pending. Hasil GB lain konsisten dengan catatan 21 November 2026.
