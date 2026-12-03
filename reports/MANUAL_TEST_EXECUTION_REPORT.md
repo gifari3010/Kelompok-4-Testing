@@ -109,3 +109,14 @@
 ### Catatan Verifikasi Ulang — 1 Desember 2026
 
 Hasil verifikasi live 1 Desember 2026 untuk BB-03 dan BB-05 berbeda dari catatan eksekusi 21 November 2026 di tabel di atas. BB-03: city=KOTA_TIDAK_ADA_123 tidak dinormalisasi ke city=1, halaman menampilkan "No products available at the moment." (0 produk) — terkait Defect D-03. BB-05: duration=999 diterima apa adanya (tanggal kembali 28 Agustus 2029). Tabel di atas TIDAK diubah; keputusan tim mengenai hasil resmi masih pending. Hasil GB lain konsisten dengan catatan 21 November 2026.
+
+
+### Verifikasi Ulang Kedua — 3 Desember 2026
+
+Pengujian ulang live pada 3 Desember 2026 (±12:35 WIB) untuk BB-03 dan BB-05 memberikan hasil yang sama dengan verifikasi ulang 1 Desember 2026:
+
+- BB-03 (`city=KOTA_TIDAK_ADA_123`): parameter tidak dinormalisasi; halaman menampilkan 0 produk ("No products available at the moment."), tanpa error. Bukti: `reports/bukti-screenshot/SS_BB03_Kota_Tidak_Valid_3Des.png`
+- BB-05 (`duration=999`): diterima apa adanya, tidak dinormalisasi; tanggal pengembalian 30 Agustus 2029 (999 hari dari tanggal pakai 05-12-2026). Bukti: `reports/bukti-screenshot/SS_BB05_Durasi_999_3Des.png`
+- BB-05 varian (`duration=0`): diterima apa adanya; tanggal pengembalian sama dengan tanggal pakai (05-12-2026). Bukti: `reports/bukti-screenshot/SS_BB05_Durasi_0_3Des.png`
+
+Tabel hasil resmi di atas tidak diubah. Keputusan tim mengenai hasil resmi BB-03 dan BB-05 masih menunggu.
