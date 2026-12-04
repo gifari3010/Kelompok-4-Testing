@@ -20,7 +20,11 @@
 | BB-15 | Injeksi script via parameter | Status 200; string `<script>alert(1)</script>` tidak terefleksi mentah pada respons | PASS |
 | BB-16 | Parameter 2000 karakter | Status 200; dinormalisasi ke default; tanpa 5xx | PASS |
 | BB-04 | Durasi sewa minimum (duration=1) lewat UI/dialog Cek Jadwal | Dialog Cek Jadwal: tanggal pakai 03-12-2026, durasi 1 hari, tanggal kembali 04-12-2026; harga tampil per paket 1-3 hari (mis. Sylvie Dress Rp 290.000) — bukti SS_BB04_Durasi_1.png | PASS |
-| BB-06 s.d. BB-10 | BVA tanggal dan decision table kombinasi filter lewat UI | Panel filter sudah terdokumentasi (bukti SS_Filter_UI.png), tetapi eksekusi per skenario (tanggal hari ini/kemarin/H+365 dan kombinasi filter lengkap/tidak lengkap) belum dieksekusi satu per satu secara visual | SEBAGIAN - lengkapi saat sesi manual kelompok |
+| BB-06 | Tanggal pemakaian = hari ini (04-12-2026) | Diterima; keterangan halaman konsisten: dikirim 02-12-2026, dipakai 04-12-2026, kembali 05-12-2026; daftar produk tampil ("Showing 1 to 24 of 231 results"), sebagian produk OUT OF STOCK sesuai ketersediaan tanggal tersebut — bukti SS_BB06_Tanggal_Hari_Ini.png | PASS |
+| BB-07 | Tanggal pemakaian = kemarin / lampau (03-12-2026) | Tanggal lampau DITERIMA apa adanya tanpa penolakan, normalisasi, atau peringatan; halaman tetap menampilkan produk (231 results) dengan tanggal kirim 01-12-2026 yang juga sudah lampau — bukti SS_BB07_Tanggal_Kemarin.png | FAIL -> Defect D-05 |
+| BB-08 | Tanggal pemakaian jauh di masa depan (04-12-2027, H+365) | Diterima tanpa error; keterangan konsisten: dikirim 02-12-2027, dipakai 04-12-2027, kembali 05-12-2027; produk tampil (231 results) — bukti SS_BB08_Tanggal_H365.png | PASS |
+| BB-09 | Kombinasi filter lengkap (city=1, duration=2, Next day, useByDate=06-12-2026) | Hasil konsisten dengan semua filter: dipakai 06-12-2026, durasi 2 hari, kembali 08-12-2026, dikirim 04-12-2026 dari area Bandung; produk tampil (231 results) — bukti SS_BB09_Filter_Lengkap.png | PASS |
+| BB-10 | Kombinasi filter tidak lengkap (hanya city=1) | Situs melengkapi parameter lain dengan nilai default: useByDate=06-12-2026 (H+2), duration=1, shippingType=Next day; produk tampil (231 results) — bukti SS_BB10_Filter_Tidak_Lengkap.png | PASS |
 | BB-12 | Pagination daftar produk | Halaman 2 tampil, indikator "Showing 25 to 48 of 230 results" konsisten — bukti SS_BB12_Pagination_Hal2.png | PASS |
 | GB-06 | Header keamanan | CSP hanya `upgrade-insecure-requests`; HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy **tidak ada** | FAIL -> Defect D-01 |
 | GB-07 | Struktur HTML awal | HTML awal tidak memuat form/input/img produk (0 ditemukan); konten dirender sisi klien (JavaScript) | CATATAN -> Defect D-02 (dampak SEO/aksesibilitas) |
@@ -30,7 +34,7 @@
 | GB-01 s.d. GB-04 | Manipulasi parameter (grey box) | Semua dinormalisasi ke default tanpa error 5xx; tidak ada refleksi script | PASS |
 | GB-05 | Konsistensi harga daftar vs detail | Harga konsisten: Sylvie Dress Rp 290.000 pada daftar produk sama dengan pada halaman detail produk (verifikasi visual 1 Des 2026) | PASS |
 
-**Ringkasan:** 15 PASS, 2 FAIL, 1 catatan, 1 kelompok kasus SEBAGIAN (BB-06 s.d. BB-10, perlu eksekusi visual per skenario). Diperbarui 4 Desember 2026 berdasarkan verifikasi live 1 & 3 Desember 2026.
+**Ringkasan:** 19 PASS, 3 FAIL, 1 catatan, 0 kasus SEBAGIAN. Diperbarui 4 Desember 2026: BB-06 s.d. BB-10 selesai dieksekusi live per skenario (4 PASS, 1 FAIL).
 **Lingkungan:** Server terdeteksi LiteSpeed; waktu respons beranda ±0,9-1,2 detik dan ukuran HTML ±131,8 KB dari lingkungan uji pada 21 Nov 2026.
 
 
@@ -126,3 +130,7 @@ Tabel hasil resmi di atas tidak diubah. Keputusan tim mengenai hasil resmi BB-03
 ## Keputusan dan Pembaruan Hasil Resmi — 4 Desember 2026
 
 Berdasarkan keputusan kelompok pada 4 Desember 2026, hasil verifikasi live 1 & 3 Desember 2026 ditetapkan sebagai hasil resmi dan tabel di atas telah diperbarui: BB-03 tetap PASS dengan deskripsi hasil aktual dikoreksi (parameter tidak dinormalisasi, hasil kosong 0 produk tanpa error); BB-05 berubah menjadi FAIL dan dicatat sebagai Defect D-04 (durasi 0 dan 999 diterima apa adanya tanpa penolakan/normalisasi). Kasus BB-04, BB-12, dan GB-05 yang sebelumnya SEBAGIAN kini PASS berdasarkan bukti screenshot yang sudah ter-commit. Kelompok kasus BB-06 s.d. BB-10 tetap SEBAGIAN. Catatan verifikasi ulang 1 & 3 Desember di atas dipertahankan sebagai riwayat pengujian.
+
+## Eksekusi BB-06 s.d. BB-10 — 4 Desember 2026
+
+Kelompok kasus terakhir yang berstatus SEBAGIAN telah dieksekusi live per skenario pada 4 Desember 2026 (cek HTTP + verifikasi visual browser, bukti screenshot di reports/bukti-screenshot/). Hasil: BB-06 PASS, BB-07 FAIL (tanggal lampau diterima tanpa validasi — Defect D-05), BB-08 PASS, BB-09 PASS, BB-10 PASS. Dengan ini tidak ada lagi kasus berstatus SEBAGIAN pada tabel hasil resmi: 19 PASS, 3 FAIL, 1 catatan.
