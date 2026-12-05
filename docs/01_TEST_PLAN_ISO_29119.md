@@ -131,5 +131,5 @@ Lihat [`02_TIMELINE.md`](02_TIMELINE.md).
 
 | Pihak                       | Nama                             | Tanda tangan / Tanggal |
 | --------------------------- | -------------------------------- | ---------------------- |
-| Dosen pengampu              | ASEP ERLAN MAULANA S.KOM., M.KOM |                        |
+| Dosen pengampu              | ASEP ERLAN MAULANA, S.Kom., M.Kom. |                        |
 | Pemilik aplikasi (izin uji) | Rizal                            |                        |
