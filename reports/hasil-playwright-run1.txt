@@ -1,0 +1,63 @@
+======================================= test session starts ========================================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Kaka Aditya\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Kaka Aditya\Kelompok-4-Testing
+collected 6 items
+
+tests/test_qatiarent_playwright.py::test_homepage_loads_and_shows_products FAILED             [ 16%]
+tests/test_qatiarent_playwright.py::test_filter_parameters_are_accepted FAILED                [ 33%]
+tests/test_qatiarent_playwright.py::test_invalid_city_falls_back_without_error PASSED         [ 50%]
+tests/test_qatiarent_playwright.py::test_product_detail_opens SKIPPED (Tautan detail prod...) [ 66%]
+tests/test_qatiarent_playwright.py::test_unknown_page_returns_404 PASSED                      [ 83%]
+tests/test_qatiarent_playwright.py::test_mobile_viewport_loads FAILED                         [100%]
+
+============================================= FAILURES =============================================
+______________________________ test_homepage_loads_and_shows_products ______________________________
+
+page = <Page url='https://qatiarent.com/?city=1&duration=1&shippingType=Next%20day&useByDate=08-12-2026'>
+
+    def test_homepage_loads_and_shows_products(page):
+        """TC-OT-01: Halaman utama termuat (HTTP 200) dan menampilkan produk."""
+        resp = page.goto(BASE + "/", wait_until="domcontentloaded", timeout=60000)
+        assert resp is not None and resp.status == 200
+        assert "Qatia" in page.title()
+        body = page.inner_text("body")
+>       assert "results" in body  # indikator jumlah hasil, mis. "Showing 1 to 24 of 230 results"
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'results' in ''
+
+tests\test_qatiarent_playwright.py:35: AssertionError
+_______________________________ test_filter_parameters_are_accepted ________________________________
+
+page = <Page url='https://qatiarent.com/?city=1&duration=1&shippingType=Next%20day&useByDate=23-11-2026'>
+
+    def test_filter_parameters_are_accepted(page):
+        """TC-OT-02: Kombinasi parameter filter (city, duration, shippingType, useByDate) diterima."""
+        url = BASE + "/?city=1&duration=1&shippingType=Next%20day&useByDate=23-11-2026"
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        assert resp is not None and resp.status == 200
+        body = page.inner_text("body")
+>       assert "Rp" in body
+E       AssertionError: assert 'Rp' in ''
+
+tests\test_qatiarent_playwright.py:45: AssertionError
+____________________________________ test_mobile_viewport_loads ____________________________________
+
+page = <Page url='https://qatiarent.com/?city=1&duration=1&shippingType=Next%20day&useByDate=08-12-2026'>
+
+    def test_mobile_viewport_loads(page):
+        """TC-OT-06: Halaman utama termuat pada viewport mobile (375x667)."""
+        page.set_viewport_size({"width": 375, "height": 667})
+        resp = page.goto(BASE + "/", wait_until="domcontentloaded", timeout=60000)
+        assert resp is not None and resp.status == 200
+>       assert "Rp" in page.inner_text("body")
+E       AssertionError: assert 'Rp' in ''
+E        +  where '' = inner_text('body')
+E        +  where inner_text = <Page url='https://qatiarent.com/?city=1&duration=1&shippingType=Next%20day&useByDate=08-12-2026'>.inner_text
+
+tests\test_qatiarent_playwright.py:78: AssertionError
+===================================== short test summary info ======================================
+FAILED tests/test_qatiarent_playwright.py::test_homepage_loads_and_shows_products - AssertionError: assert 'results' in ''
+FAILED tests/test_qatiarent_playwright.py::test_filter_parameters_are_accepted - AssertionError: assert 'Rp' in ''
+FAILED tests/test_qatiarent_playwright.py::test_mobile_viewport_loads - AssertionError: assert 'Rp' in ''
+============================= 3 failed, 2 passed, 1 skipped in 10.48s ==============================

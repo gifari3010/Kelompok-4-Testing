@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Kaka Aditya\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Kaka Aditya\Kelompok-4-Testing
+collecting ... collected 6 items
+
+tests/test_qatiarent_playwright.py::test_homepage_loads_and_shows_products PASSED [ 16%]
+tests/test_qatiarent_playwright.py::test_filter_parameters_are_accepted PASSED [ 33%]
+tests/test_qatiarent_playwright.py::test_invalid_city_falls_back_without_error PASSED [ 50%]
+tests/test_qatiarent_playwright.py::test_product_detail_opens SKIPPED    [ 66%]
+tests/test_qatiarent_playwright.py::test_unknown_page_returns_404 PASSED [ 83%]
+tests/test_qatiarent_playwright.py::test_mobile_viewport_loads PASSED [100%]
+
+======================== 5 passed, 1 skipped in 13.17s ========================
