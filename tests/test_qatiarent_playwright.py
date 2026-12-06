@@ -26,10 +26,26 @@ def page():
         browser.close()
 
 
+def tunggu_render(page):
+    """Situs dirender sisi klien (JavaScript) — lihat temuan GB-07/D-02:
+    HTML awal kosong, konten baru muncul setelah JS jalan. Tanpa menunggu,
+    inner_text('body') terbaca kosong dan tes gagal palsu (false failure).
+    Ditambahkan 6 Des 2026 setelah run pertama di laptop penguji
+    (3 tes gagal karena teks dibaca sebelum render selesai)."""
+    try:
+        page.wait_for_function(
+            "() => document.body && document.body.innerText.length > 100",
+            timeout=30000,
+        )
+    except Exception:
+        pass
+
+
 def test_homepage_loads_and_shows_products(page):
     """TC-OT-01: Halaman utama termuat (HTTP 200) dan menampilkan produk."""
     resp = page.goto(BASE + "/", wait_until="domcontentloaded", timeout=60000)
     assert resp is not None and resp.status == 200
+    tunggu_render(page)
     assert "Qatia" in page.title()
     body = page.inner_text("body")
     assert "results" in body  # indikator jumlah hasil, mis. "Showing 1 to 24 of 230 results"
@@ -41,6 +57,7 @@ def test_filter_parameters_are_accepted(page):
     url = BASE + "/?city=1&duration=1&shippingType=Next%20day&useByDate=23-11-2026"
     resp = page.goto(url, wait_until="domcontentloaded", timeout=60000)
     assert resp is not None and resp.status == 200
+    tunggu_render(page)
     body = page.inner_text("body")
     assert "Rp" in body
 
@@ -54,6 +71,7 @@ def test_invalid_city_falls_back_without_error(page):
 def test_product_detail_opens(page):
     """TC-OT-04: Klik produk pertama membuka halaman detail yang memuat harga."""
     page.goto(BASE + "/", wait_until="domcontentloaded", timeout=60000)
+    tunggu_render(page)
     link = page.locator("a[href*='/product'], a[href*='product']").first
     if link.count() == 0:
         pytest.skip("Tautan detail produk tidak ditemukan pada struktur halaman saat ini")
@@ -61,6 +79,7 @@ def test_product_detail_opens(page):
     resp = page.goto(href if href.startswith("http") else BASE + href,
                      wait_until="domcontentloaded", timeout=60000)
     assert resp is not None and resp.status == 200
+    tunggu_render(page)
     assert "Rp" in page.inner_text("body")
 
 
@@ -75,5 +94,6 @@ def test_mobile_viewport_loads(page):
     page.set_viewport_size({"width": 375, "height": 667})
     resp = page.goto(BASE + "/", wait_until="domcontentloaded", timeout=60000)
     assert resp is not None and resp.status == 200
+    tunggu_render(page)
     assert "Rp" in page.inner_text("body")
     page.set_viewport_size({"width": 1280, "height": 800})
